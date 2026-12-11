@@ -1,6 +1,6 @@
 ---
 name: logsblox-mcp
-description: Connect to the Logsblox MCP server to list projects and search immutable logs.
+description: Connect to the Logsblox MCP server to list projects and search immutable logs. Invoke when the user asks to list Logsblox projects or search immutable application logs.
 ---
 
 # Use the Logsblox MCP server
