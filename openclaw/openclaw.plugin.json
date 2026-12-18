@@ -2,7 +2,7 @@
   "id": "logsblox",
   "name": "Logsblox",
   "description": "Export OpenClaw agent logs to Logsblox.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "categories": ["infrastructure"],
   "requiresPlugins": ["diagnostics-otel"],
   "activation": {
@@ -12,6 +12,9 @@
     "apiKey": {
       "label": "Logsblox project API key",
       "sensitive": true
+    },
+    "environment": {
+      "label": "Logsblox environment"
     },
     "captureContent": {
       "label": "Capture log message bodies"
@@ -24,6 +27,10 @@
       "apiKey": {
         "type": "string",
         "description": "Project API key from https://app.logsblox.com project settings. Sent as the x-api-key ingest header."
+      },
+      "environment": {
+        "type": "string",
+        "description": "Logsblox environment index. Exported OTLP logs carry this value as the resource attribute environment.index."
       },
       "captureContent": {
         "type": "boolean",
