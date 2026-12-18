@@ -1,0 +1,35 @@
+{
+  "id": "logsblox",
+  "name": "Logsblox",
+  "description": "Export OpenClaw agent logs to Logsblox.",
+  "version": "0.1.0",
+  "categories": ["infrastructure"],
+  "requiresPlugins": ["diagnostics-otel"],
+  "activation": {
+    "onStartup": true
+  },
+  "uiHints": {
+    "apiKey": {
+      "label": "Logsblox project API key",
+      "sensitive": true
+    },
+    "captureContent": {
+      "label": "Capture log message bodies"
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "Project API key from https://app.logsblox.com project settings. Sent as the x-api-key ingest header."
+      },
+      "captureContent": {
+        "type": "boolean",
+        "default": false,
+        "description": "When true, export raw log message bodies. Default false keeps metadata-only records."
+      }
+    }
+  }
+}
