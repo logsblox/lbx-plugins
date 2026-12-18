@@ -2,7 +2,7 @@
 
 This plugin exports OpenClaw agent logs to Logsblox. It wraps the official [`@openclaw/diagnostics-otel`](https://docs.openclaw.ai/plugins/reference/diagnostics-otel) exporter. It does not ship a second log client.
 
-The ClawHub package name is `logsblox`. After a publisher handle exists, the scoped install name is `@<publisher-handle>/logsblox`.
+The ClawHub package name is `logsblox`. The scoped install name is `@logsblox/logsblox`.
 
 ## Install
 
@@ -12,7 +12,7 @@ OpenClaw `2026.11.5` and later:
 
 ```bash
 openclaw plugins install @openclaw/diagnostics-otel
-openclaw plugins install @<publisher-handle>/logsblox
+openclaw plugins install @logsblox/logsblox
 openclaw plugins enable diagnostics-otel
 openclaw plugins enable logsblox
 ```
@@ -21,12 +21,12 @@ OpenClaw older than `2026.11.5` needs the `clawhub:` prefix:
 
 ```bash
 openclaw plugins install clawhub:@openclaw/diagnostics-otel
-openclaw plugins install clawhub:@<publisher-handle>/logsblox
+openclaw plugins install clawhub:@logsblox/logsblox
 openclaw plugins enable diagnostics-otel
 openclaw plugins enable logsblox
 ```
 
-Until the package is published, install this folder from a checkout:
+To install this folder from a checkout:
 
 ```bash
 openclaw plugins install ./openclaw
@@ -78,4 +78,12 @@ cd openclaw
 npm install
 npm run build
 npm test
+```
+
+## Publish
+
+Topics are a publish flag. Build first, then publish:
+
+```bash
+clawhub package publish ./openclaw --owner logsblox --topics "observability"
 ```
