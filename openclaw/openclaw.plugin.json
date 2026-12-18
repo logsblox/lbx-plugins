@@ -2,7 +2,7 @@
   "id": "logsblox",
   "name": "Logsblox",
   "description": "Export OpenClaw agent logs to Logsblox.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "categories": ["infrastructure"],
   "requiresPlugins": ["diagnostics-otel"],
   "activation": {
