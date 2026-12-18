@@ -15,7 +15,10 @@ export function readApiKey(config) {
 export function readCaptureContent(config) {
     return config?.captureContent === true;
 }
-export function applyLogsbloxExportConfig(draft, pluginConfig) {
+export function readEnvironment(config) {
+    return typeof config?.environment === "string" ? config.environment.trim() : "";
+}
+export function applyLogsbloxExportConfig(draft, pluginConfig, logsEndpoint = LOGSBLOX_LOGS_ENDPOINT) {
     const apiKey = readApiKey(pluginConfig);
     const captureContent = readCaptureContent(pluginConfig);
     let changed = false;
@@ -36,7 +39,7 @@ export function applyLogsbloxExportConfig(draft, pluginConfig) {
     const desired = {
         enabled: true,
         protocol: "http/protobuf",
-        logsEndpoint: LOGSBLOX_LOGS_ENDPOINT,
+        logsEndpoint,
         logs: true,
         traces: false,
         metrics: false,

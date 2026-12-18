@@ -4,6 +4,7 @@ export const DIAGNOSTICS_OTEL_PLUGIN_ID = "diagnostics-otel";
 export type LogsbloxPluginConfig = {
   apiKey?: unknown;
   captureContent?: unknown;
+  environment?: unknown;
 };
 
 type JsonObject = Record<string, unknown>;
@@ -26,9 +27,14 @@ export function readCaptureContent(config: LogsbloxPluginConfig | undefined): bo
   return config?.captureContent === true;
 }
 
+export function readEnvironment(config: LogsbloxPluginConfig | undefined): string {
+  return typeof config?.environment === "string" ? config.environment.trim() : "";
+}
+
 export function applyLogsbloxExportConfig(
   draft: JsonObject,
   pluginConfig: LogsbloxPluginConfig | undefined,
+  logsEndpoint: string = LOGSBLOX_LOGS_ENDPOINT,
 ): boolean {
   const apiKey = readApiKey(pluginConfig);
   const captureContent = readCaptureContent(pluginConfig);
@@ -54,7 +60,7 @@ export function applyLogsbloxExportConfig(
   const desired: JsonObject = {
     enabled: true,
     protocol: "http/protobuf",
-    logsEndpoint: LOGSBLOX_LOGS_ENDPOINT,
+    logsEndpoint,
     logs: true,
     traces: false,
     metrics: false,

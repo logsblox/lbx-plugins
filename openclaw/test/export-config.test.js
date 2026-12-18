@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   LOGSBLOX_LOGS_ENDPOINT,
   applyLogsbloxExportConfig,
+  readEnvironment,
 } from "../dist/export-config.js";
 
 test("writes the Logsblox OTLP logs contract", () => {
@@ -40,4 +41,22 @@ test("is idempotent once the export settings are already applied", () => {
   applyLogsbloxExportConfig(draft, { apiKey: "lbx_test_key" });
   const changed = applyLogsbloxExportConfig(draft, { apiKey: "lbx_test_key" });
   assert.equal(changed, false);
+});
+
+test("points logsEndpoint at the local index proxy when one is supplied", () => {
+  const draft = {};
+  applyLogsbloxExportConfig(
+    draft,
+    { apiKey: "lbx_test_key", environment: "production" },
+    "http://127.0.0.1:43189/",
+  );
+  assert.equal(draft.diagnostics.otel.logsEndpoint, "http://127.0.0.1:43189/");
+  assert.equal(draft.diagnostics.otel.headers["x-api-key"], "lbx_test_key");
+  assert.equal(draft.diagnostics.otel.headers["environment.index"], undefined);
+});
+
+test("reads a trimmed environment config value", () => {
+  assert.equal(readEnvironment({ environment: "  staging  " }), "staging");
+  assert.equal(readEnvironment({ environment: "" }), "");
+  assert.equal(readEnvironment({}), "");
 });
